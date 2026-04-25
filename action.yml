@@ -1,5 +1,5 @@
 name: ActionPin
-description: Scan GitHub Actions workflows for unpinned actions, risky permissions, secret-touching install scripts, and privileged automation paths.
+description: Scan GitHub Actions workflows for unpinned actions, risky permissions, secret-touching install scripts.
 inputs:
   path:
     description: Repository path to scan
