@@ -1,0 +1,15 @@
+allow:
+  actions:
+    - docker/login-action
+
+rules:
+  missing-permissions: high
+
+ignore:
+  - ruleId: unpinned-action
+    file: .github/workflows/legacy-release.yml
+    workflow: Legacy Release
+    step: Publish container
+
+github:
+  repo: your-org/your-repo

@@ -1,0 +1,40 @@
+{
+  "name": "actionpin",
+  "version": "0.2.0",
+  "description": "GitHub Actions hardening checker for unpinned actions, risky permissions, secret-touching install scripts, and privileged agent-triggered workflows.",
+  "type": "module",
+  "bin": {
+    "actionpin": "./src/cli.mjs"
+  },
+  "packageManager": "npm@11.9.0",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "action.yml",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node ./test/checker.test.mjs",
+    "lint": "node ./src/cli.mjs --help",
+    "smoke": "node ./src/cli.mjs ./test/fixtures/risky --fail-on none"
+  },
+  "keywords": [
+    "github-actions",
+    "security",
+    "supply-chain",
+    "workflow",
+    "sarif",
+    "code-scanning"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "^2.8.3"
+  }
+}

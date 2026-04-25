@@ -1,0 +1,45 @@
+name: ActionPin
+description: Scan GitHub Actions workflows for unpinned actions, risky permissions, secret-touching install scripts, and privileged automation paths.
+inputs:
+  path:
+    description: Repository path to scan
+    required: false
+    default: .
+  format:
+    description: Output format
+    required: false
+    default: text
+  output:
+    description: Optional output file path
+    required: false
+  fail-on:
+    description: Exit non-zero on findings at or above this severity
+    required: false
+    default: low
+  repo:
+    description: Repository slug for GitHub API enrichment
+    required: false
+  github-token:
+    description: Token for GitHub API enrichment
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH" --ignore-scripts
+    - shell: bash
+      env:
+        ACTIONPIN_REPO: ${{ inputs.repo }}
+        ACTIONPIN_TOKEN: ${{ inputs.github-token }}
+      run: |
+        CMD=(node "$GITHUB_ACTION_PATH/src/cli.mjs" "${{ inputs.path }}" --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.output }}" ]; then
+          CMD+=(--output "${{ inputs.output }}")
+        fi
+        if [ -n "$ACTIONPIN_REPO" ]; then
+          CMD+=(--repo "$ACTIONPIN_REPO")
+        fi
+        if [ -n "$ACTIONPIN_TOKEN" ]; then
+          CMD+=(--github-token "$ACTIONPIN_TOKEN")
+        fi
+        "${CMD[@]}"
